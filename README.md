@@ -1,30 +1,21 @@
-# Listener Sender — Windows Wi-Fi Audio Sender for iPad
+# Listener Sender v2.0 — Windows Wi-Fi Audio Sender (Multi-Room & Remote)
 
 ## What It Does
-**Listener Sender for Windows** captures all Windows system audio (YouTube, Spotify, browsers, media players, games) and streams it wirelessly over local Wi-Fi to the **Listener** app on your iPad. It includes a GitHub Actions workflow that compiles a standalone **`ListenerSender.exe`** so you can run it by double-clicking—no Python installation needed on the target PC.
+**Listener Sender v2.0 for Windows** captures all Windows system audio (WASAPI Loopback) and streams it wirelessly to one or multiple iPad **Listener** docks simultaneously—with Bonjour auto-discovery, 4:1 ADPCM bandwidth saver mode, and live keyboard remote controls for iPad volume, mute, and EQ presets.
 
 ## How It Works
-1. **WASAPI Loopback Capture (`pyaudiowpatch`):** Automatically detects your active default Windows output device (speakers/headphones) and opens its WASAPI loopback stream—no virtual audio cables or extra drivers required.
-2. **Real-Time Format Matching (`numpy`):** Converts mono or multi-channel input to Stereo and automatically resamples to **48 kHz, 16-bit Little-Endian PCM** if your Windows device uses a different sample rate (such as 44.1 kHz).
-3. **Low-Latency TCP Streaming:** Streams ~20 ms audio chunks over TCP (`TCP_NODELAY`) to your iPad's IP address on port `50005`. Your last used IP is saved automatically, and if Wi-Fi drops, the sender reconnects every 2 seconds.
-4. **Automated `.exe` Build:** `.github/workflows/build-exe.yml` runs PyInstaller on `windows-latest` to produce a single standalone `ListenerSender.exe`.
+1. **Bonjour / mDNS Auto-Discovery (`zeroconf`):** Scans local Wi-Fi for `_listenerspeaker._tcp.local.` on startup so you can pick your iPad from a numbered list (or press `A` for Multi-Room sync).
+2. **Multi-Room Parallel Streaming:** Runs a dedicated non-blocking sender thread per target IP so you can broadcast audio to multiple iPads at once without one device stalling the others.
+3. **Dual-Mode Audio:** Choose **ADPCM 4:1** (`ADP1`, ~384 kbps) for rock-solid Wi-Fi performance or **Lossless PCM** (`PCM1`, ~1.5 Mbps, 48 kHz Stereo 16-bit).
+4. **Live Keyboard Remote Control:** While streaming, press `+`/`-` (volume), `M` (mute), or `1`–`5` (EQ presets: Flat, Bass Boost, Vocal, Warm, Treble) to control connected iPads via port `50006`.
 
-## Build `.exe` via GitHub CLI (`gh`)
-Extract this archive to a local folder (make sure `sender.py`, `requirements.txt`, and `.github/` are at the root), then run:
+## Build & Release via GitHub CLI (`gh`)
+Push to `main` to build an artifact, or push a version tag (`v2.0.0`) to automatically publish `ListenerSender.exe` to **GitHub Releases**:
 ```bash
-git init
 git add .
-git commit -m "Initial commit Listener Sender Windows"
-git branch -M main
-gh repo create listener-sender-windows --public --source=. --remote=origin --push
+git commit -m "Upgrade Listener Sender Windows to v2.0"
+git push
+git tag v2.0.0
+git push origin v2.0.0
 gh run watch
-gh run download --name ListenerSender-Windows-EXE
 ```
-
-## Usage
-1. Connect your Windows PC and iPad to the **same Wi-Fi network**.
-2. Open **Listener** on your iPad and note the IP address shown on screen (e.g., `192.168.1.15`).
-3. Double-click **`ListenerSender.exe`**, enter the iPad IP (next time you can just press **Enter** to reuse the saved IP).
-4. Play any audio on Windows—it will immediately play through your iPad's speakers. Close the window or press `Ctrl + C` to stop.
-
-*(Optional: you can also run it directly with Python via `pip install -r requirements.txt` and `python sender.py 192.168.1.15`.)*

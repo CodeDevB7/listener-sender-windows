@@ -3,7 +3,11 @@ name: Build Windows ListenerSender EXE
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-exe:
@@ -25,10 +29,16 @@ jobs:
 
       - name: Build single-file EXE
         run: |
-          pyinstaller --onefile --name ListenerSender sender.py
+          pyinstaller --onefile --name ListenerSender --collect-submodules zeroconf sender.py
 
       - name: Upload ListenerSender.exe artifact
         uses: actions/upload-artifact@v4
         with:
           name: ListenerSender-Windows-EXE
           path: dist/ListenerSender.exe
+
+      - name: Publish to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ListenerSender.exe
