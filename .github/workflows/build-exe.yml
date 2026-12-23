@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-windows-exe-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-exe:
     runs-on: windows-latest
@@ -27,9 +31,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pyinstaller
 
-      - name: Build single-file EXE
+      - name: Build single-file windowed EXE
         run: |
-          pyinstaller --onefile --name ListenerSender --collect-submodules zeroconf sender.py
+          pyinstaller --onefile --windowed --name ListenerSender --collect-submodules zeroconf --collect-all customtkinter sender.py
 
       - name: Upload ListenerSender.exe artifact
         uses: actions/upload-artifact@v4
