@@ -1,4 +1,4 @@
-"""Lightweight 4-language localization (ID, EN, DE, JA) + Liquid Glass Language Picker."""
+"""Lightweight 4-language localization (ID, EN, DE, JA) + Windows 11 Fluent Language Picker."""
 import ctypes
 import sys
 import customtkinter as ctk
@@ -214,10 +214,10 @@ def t(key: str, **kwargs) -> str:
 
 
 def show_language_modal(parent, on_select, allow_close: bool = True):
-    """Sleek Liquid Glass modal dialog for selecting one of the 4 languages."""
+    """Native Windows 11 Fluent modal dialog for selecting one of the 4 languages."""
     win = ctk.CTkToplevel(parent)
     win.title(t("choose_lang_title"))
-    win.configure(fg_color="#07090F")
+    win.configure(fg_color="#202020")
     win.resizable(False, False)
     win.transient(parent)
     if sys.platform == "win32":
@@ -240,17 +240,17 @@ def show_language_modal(parent, on_select, allow_close: bool = True):
         win.protocol("WM_DELETE_WINDOW", lambda: None)
 
     card = ctk.CTkFrame(
-        win, fg_color="#111624", border_color="#2C3E60", border_width=1, corner_radius=22
+        win, fg_color="#2B2B2B", border_color="#383838", border_width=1, corner_radius=8
     )
     card.pack(fill="both", expand=True, padx=14, pady=14)
 
     ctk.CTkLabel(
-        card, text=t("choose_lang_title"), text_color="#F8FAFC",
+        card, text=t("choose_lang_title"), text_color="#FFFFFF",
         font=ctk.CTkFont(size=18, weight="bold")
     ).pack(pady=(18, 4))
 
     ctk.CTkLabel(
-        card, text=t("choose_lang_sub"), text_color="#94A3B8",
+        card, text=t("choose_lang_sub"), text_color="#A0A0A0",
         font=ctk.CTkFont(size=11), wraplength=260
     ).pack(pady=(0, 14))
 
@@ -269,10 +269,10 @@ def show_language_modal(parent, on_select, allow_close: bool = True):
             card,
             text=f"{label}   ({short})",
             height=40,
-            corner_radius=16,
-            fg_color="#40D6FF" if is_sel else "#1A2438",
-            hover_color="#22B8E6" if is_sel else "#253452",
-            text_color="#05080F" if is_sel else "#F8FAFC",
+            corner_radius=6,
+            fg_color="#60CDFF" if is_sel else "#363636",
+            hover_color="#4CC2FF" if is_sel else "#444444",
+            text_color="#000000" if is_sel else "#FFFFFF",
             font=ctk.CTkFont(size=13, weight="bold"),
             command=lambda c=code: _choose(c),
         )

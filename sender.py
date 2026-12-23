@@ -262,7 +262,7 @@ class TargetSenderWorker(threading.Thread):
                 encoder.reset()
                 sock.sendall(b"ADP1" if self.compressed else b"PCM1")
                 mode = "ADPCM 4:1" if self.compressed else "PCM Lossless"
-                self.status_cb(i18n.t("status_connected", mode=mode, ip=self.ip), "#38EB8F")
+                self.status_cb(i18n.t("status_connected", mode=mode, ip=self.ip), "#6CCB5F")
 
                 while not self.stop_event.is_set():
                     try:
@@ -313,10 +313,10 @@ class ListenerSenderWindowsApp(ctk.CTk):
         ctk.set_appearance_mode("dark")
         ctk.set_default_color_theme("blue")
 
-        self.title("Listener Sender • Liquid Glass (v2.2)")
+        self.title("Listener Sender")
         self.geometry("500x700")
         self.minsize(460, 640)
-        self.configure(fg_color="#07090F")
+        self.configure(fg_color="#202020")
         apply_windows_dark_titlebar(self)
 
         self.config = self.load_config()
@@ -371,60 +371,60 @@ class ListenerSenderWindowsApp(ctk.CTk):
         except Exception:
             pass
 
-    def _glass_card(self, parent):
+    def _fluent_card(self, parent):
         return ctk.CTkFrame(
             parent,
-            fg_color="#111624",
-            border_color="#283550",
+            fg_color="#2B2B2B",
+            border_color="#383838",
             border_width=1,
-            corner_radius=20,
+            corner_radius=8,
         )
 
     def _build_ui(self):
-        scroll = ctk.CTkScrollableFrame(self, fg_color="#07090F")
+        scroll = ctk.CTkScrollableFrame(self, fg_color="#202020")
         scroll.pack(fill="both", expand=True, padx=14, pady=12)
 
-        # Floating Status Pill + Language Button
+        # Windows 11 Fluent InfoBar Status + Language Button
         top_bar = ctk.CTkFrame(scroll, fg_color="transparent")
-        top_bar.pack(fill="x", pady=(4, 14))
+        top_bar.pack(fill="x", pady=(2, 10))
 
-        header_pill = ctk.CTkFrame(top_bar, fg_color="#131B2E", border_color="#2C3E60", border_width=1, corner_radius=999)
-        header_pill.pack(side="left", fill="x", expand=True)
+        header_bar = ctk.CTkFrame(top_bar, fg_color="#2B2B2B", border_color="#383838", border_width=1, corner_radius=6)
+        header_bar.pack(side="left", fill="x", expand=True)
         self.lbl_status = ctk.CTkLabel(
-            header_pill, text=f"●  {i18n.t('status_ready')}", text_color="#40D6FF",
-            font=ctk.CTkFont(size=13, weight="bold"), padx=16, pady=7
+            header_bar, text=f"●  {i18n.t('status_ready')}", text_color="#60CDFF",
+            font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold"), anchor="w", padx=14, pady=7
         )
-        self.lbl_status.pack()
+        self.lbl_status.pack(fill="x")
 
         self.btn_lang = ctk.CTkButton(
-            top_bar, text=i18n.get_language().upper(), width=46, height=34, corner_radius=17,
-            fg_color="#131B2E", hover_color="#1E293B", border_color="#2C3E60", border_width=1,
-            text_color="#40D6FF", font=ctk.CTkFont(size=11, weight="bold"),
+            top_bar, text=i18n.get_language().upper(), width=48, height=34, corner_radius=6,
+            fg_color="#2B2B2B", hover_color="#3A3A3A", border_color="#383838", border_width=1,
+            text_color="#FFFFFF", font=ctk.CTkFont(family="Segoe UI", size=11, weight="bold"),
             command=lambda: self.open_language_picker(allow_close=True)
         )
-        self.btn_lang.pack(side="right", padx=(10, 0))
+        self.btn_lang.pack(side="right", padx=(8, 0))
 
-        # 1. Auto-Discovery Glass Card
-        disc_card = self._glass_card(scroll)
+        # 1. Auto-Discovery Card (Fluent)
+        disc_card = self._fluent_card(scroll)
         disc_card.pack(fill="x", pady=6)
 
         disc_top = ctk.CTkFrame(disc_card, fg_color="transparent")
         disc_top.pack(fill="x", padx=16, pady=(14, 6))
-        self.lbl_disc_hdr = ctk.CTkLabel(disc_top, text=i18n.t("disc_header"), text_color="#8FA3C4", font=ctk.CTkFont(size=11, weight="bold"))
+        self.lbl_disc_hdr = ctk.CTkLabel(disc_top, text=i18n.t("disc_header"), text_color="#A0A0A0", font=ctk.CTkFont(size=11, weight="bold"))
         self.lbl_disc_hdr.pack(side="left")
         self.btn_rescan = ctk.CTkButton(
-            disc_top, text=i18n.t("btn_rescan"), width=88, height=26, corner_radius=13,
-            fg_color="#1E293B", hover_color="#334155", text_color="#40D6FF",
-            font=ctk.CTkFont(size=11, weight="bold"), command=self.restart_discovery
+            disc_top, text=i18n.t("btn_rescan"), width=88, height=26, corner_radius=5,
+            fg_color="#363636", hover_color="#444444", border_color="#454545", border_width=1,
+            text_color="#FFFFFF", font=ctk.CTkFont(family="Segoe UI", size=11), command=self.restart_discovery
         )
         self.btn_rescan.pack(side="right")
 
         self.devices_frame = ctk.CTkFrame(disc_card, fg_color="transparent")
         self.devices_frame.pack(fill="x", padx=16, pady=(0, 12))
-        ctk.CTkLabel(self.devices_frame, text=i18n.t("scanning"), text_color="#64748B", font=ctk.CTkFont(size=12)).pack(anchor="w")
+        ctk.CTkLabel(self.devices_frame, text=i18n.t("scanning"), text_color="#8A8A8A", font=ctk.CTkFont(size=12)).pack(anchor="w")
 
-        # 2. Target & WASAPI Source Glass Card
-        spk_card = self._glass_card(scroll)
+        # 2. Target & WASAPI Source Card (Fluent)
+        spk_card = self._fluent_card(scroll)
         spk_card.pack(fill="x", pady=6)
 
         ip_row = ctk.CTkFrame(spk_card, fg_color="transparent")
@@ -432,10 +432,10 @@ class ListenerSenderWindowsApp(ctk.CTk):
 
         ip_left = ctk.CTkFrame(ip_row, fg_color="transparent")
         ip_left.pack(side="left", fill="x", expand=True)
-        self.lbl_ip = ctk.CTkLabel(ip_left, text=i18n.t("label_ip"), text_color="#8FA3C4", font=ctk.CTkFont(size=10, weight="bold"))
+        self.lbl_ip = ctk.CTkLabel(ip_left, text=i18n.t("label_ip"), text_color="#A0A0A0", font=ctk.CTkFont(size=10, weight="bold"))
         self.lbl_ip.pack(anchor="w")
         self.ent_ip = ctk.CTkEntry(
-            ip_left, height=38, corner_radius=12, fg_color="#0A0E18", border_color="#283550",
+            ip_left, height=38, corner_radius=6, fg_color="#202020", border_color="#454545",
             placeholder_text="192.168.1.15"
         )
         self.ent_ip.pack(fill="x", pady=(4, 0))
@@ -444,86 +444,87 @@ class ListenerSenderWindowsApp(ctk.CTk):
 
         ip_right = ctk.CTkFrame(ip_row, fg_color="transparent")
         ip_right.pack(side="right", padx=(10, 0))
-        self.lbl_port = ctk.CTkLabel(ip_right, text=i18n.t("label_port"), text_color="#8FA3C4", font=ctk.CTkFont(size=10, weight="bold"))
+        self.lbl_port = ctk.CTkLabel(ip_right, text=i18n.t("label_port"), text_color="#A0A0A0", font=ctk.CTkFont(size=10, weight="bold"))
         self.lbl_port.pack(anchor="w")
-        self.ent_port = ctk.CTkEntry(ip_right, width=78, height=38, corner_radius=12, fg_color="#0A0E18", border_color="#283550")
+        self.ent_port = ctk.CTkEntry(ip_right, width=78, height=38, corner_radius=6, fg_color="#202020", border_color="#454545")
         self.ent_port.pack(pady=(4, 0))
         self.ent_port.insert(0, str(self.config.get("port", AUDIO_PORT)))
 
         src_hdr = ctk.CTkFrame(spk_card, fg_color="transparent")
         src_hdr.pack(fill="x", padx=16, pady=(6, 4))
-        self.lbl_win_src = ctk.CTkLabel(src_hdr, text=i18n.t("label_win_src"), text_color="#8FA3C4", font=ctk.CTkFont(size=10, weight="bold"))
+        self.lbl_win_src = ctk.CTkLabel(src_hdr, text=i18n.t("label_win_src"), text_color="#A0A0A0", font=ctk.CTkFont(size=10, weight="bold"))
         self.lbl_win_src.pack(side="left")
         self.btn_refresh = ctk.CTkButton(
-            src_hdr, text=i18n.t("btn_refresh"), width=90, height=22, corner_radius=11,
-            fg_color="#1E293B", hover_color="#334155", text_color="#94A3B8",
-            font=ctk.CTkFont(size=10, weight="bold"), command=self.refresh_audio_devices
+            src_hdr, text=i18n.t("btn_refresh"), width=90, height=24, corner_radius=5,
+            fg_color="#363636", hover_color="#444444", border_color="#454545", border_width=1,
+            text_color="#E0E0E0", font=ctk.CTkFont(family="Segoe UI", size=10), command=self.refresh_audio_devices
         )
         self.btn_refresh.pack(side="right")
 
         self.cmb_audio = ctk.CTkOptionMenu(
-            spk_card, values=["Mencari perangkat audio..."], height=36, corner_radius=12,
-            fg_color="#0A0E18", button_color="#1E293B", button_hover_color="#334155",
-            dropdown_fg_color="#111624", text_color="#F8FAFC"
+            spk_card, values=["Mencari perangkat audio..."], height=34, corner_radius=6,
+            fg_color="#323232", button_color="#3D3D3D", button_hover_color="#4A4A4A",
+            dropdown_fg_color="#2B2B2B", text_color="#FFFFFF",
+            font=ctk.CTkFont(family="Segoe UI", size=12)
         )
         self.cmb_audio.pack(fill="x", padx=16, pady=(0, 10))
 
         self.sw_comp = ctk.CTkSwitch(
             spk_card, text=i18n.t("sw_adpcm"),
-            progress_color="#40D6FF", button_color="#FFFFFF", font=ctk.CTkFont(size=12)
+            progress_color="#60CDFF", button_color="#FFFFFF", font=ctk.CTkFont(size=12)
         )
         if self.config.get("compressed", True):
             self.sw_comp.select()
         self.sw_comp.pack(anchor="w", padx=16, pady=(2, 12))
 
         self.btn_toggle = ctk.CTkButton(
-            spk_card, text=i18n.t("btn_start"), height=46, corner_radius=23,
-            fg_color="#40D6FF", hover_color="#22B8E6", text_color="#05080F",
-            font=ctk.CTkFont(size=14, weight="bold"), command=self.toggle_stream
+            spk_card, text=i18n.t("btn_start"), height=40, corner_radius=6,
+            fg_color="#60CDFF", hover_color="#4CC2FF", text_color="#000000",
+            font=ctk.CTkFont(family="Segoe UI", size=13, weight="bold"), command=self.toggle_stream
         )
         self.btn_toggle.pack(fill="x", padx=16, pady=(0, 16))
 
-        # 3. Remote Control iPad Glass Card
-        rem_card = self._glass_card(scroll)
+        # 3. Remote Control iPad Card (Fluent)
+        rem_card = self._fluent_card(scroll)
         rem_card.pack(fill="x", pady=6)
 
-        self.lbl_rem_hdr = ctk.CTkLabel(rem_card, text=i18n.t("remote_header"), text_color="#8FA3C4", font=ctk.CTkFont(size=11, weight="bold"))
+        self.lbl_rem_hdr = ctk.CTkLabel(rem_card, text=i18n.t("remote_header"), text_color="#A0A0A0", font=ctk.CTkFont(size=11, weight="bold"))
         self.lbl_rem_hdr.pack(anchor="w", padx=16, pady=(14, 10))
 
         vol_row = ctk.CTkFrame(rem_card, fg_color="transparent")
         vol_row.pack(fill="x", padx=16, pady=(0, 12))
 
         self.btn_mute = ctk.CTkButton(
-            vol_row, text=i18n.t("btn_mute"), width=88, height=34, corner_radius=17,
-            fg_color="#1E293B", hover_color="#334155", font=ctk.CTkFont(size=12, weight="bold"),
+            vol_row, text=i18n.t("btn_mute"), width=88, height=34, corner_radius=6,
+            fg_color="#363636", hover_color="#444444", font=ctk.CTkFont(size=12, weight="bold"),
             command=self.toggle_remote_mute
         )
         self.btn_mute.pack(side="left")
 
         ctk.CTkButton(
-            vol_row, text="-", width=36, height=34, corner_radius=17,
-            fg_color="#1E293B", hover_color="#334155", font=ctk.CTkFont(size=15, weight="bold"),
+            vol_row, text="-", width=36, height=34, corner_radius=6,
+            fg_color="#363636", hover_color="#444444", font=ctk.CTkFont(size=15, weight="bold"),
             command=lambda: self.send_remote("delta=-0.06", sync_after=True)
         ).pack(side="left", padx=(6, 0))
 
         self.sl_vol = ctk.CTkSlider(
             vol_row, from_=0, to=100, number_of_steps=50,
-            progress_color="#38EB8F", button_color="#FFFFFF", command=self.on_vol_slide
+            progress_color="#60CDFF", button_color="#FFFFFF", command=self.on_vol_slide
         )
         self.sl_vol.set(70)
         self.sl_vol.pack(side="left", fill="x", expand=True, padx=10)
 
         ctk.CTkButton(
-            vol_row, text="+", width=36, height=34, corner_radius=17,
-            fg_color="#1E293B", hover_color="#334155", font=ctk.CTkFont(size=15, weight="bold"),
+            vol_row, text="+", width=36, height=34, corner_radius=6,
+            fg_color="#363636", hover_color="#444444", font=ctk.CTkFont(size=15, weight="bold"),
             command=lambda: self.send_remote("delta=0.06", sync_after=True)
         ).pack(side="right")
 
         self.seg_eq = ctk.CTkSegmentedButton(
-            rem_card, values=EQ_PRESETS, selected_color="#40D6FF",
-            selected_hover_color="#22B8E6", unselected_color="#1E293B",
-            unselected_hover_color="#334155", text_color="#FFFFFF",
-            corner_radius=14, command=self.set_remote_eq
+            rem_card, values=EQ_PRESETS, selected_color="#60CDFF",
+            selected_hover_color="#4CC2FF", unselected_color="#363636",
+            unselected_hover_color="#444444", text_color="#FFFFFF",
+            corner_radius=6, command=self.set_remote_eq
         )
         self.seg_eq.set("Flat")
         self.seg_eq.pack(fill="x", padx=16, pady=(0, 16))
@@ -568,14 +569,14 @@ class ListenerSenderWindowsApp(ctk.CTk):
         self.lbl_rem_hdr.configure(text=i18n.t("remote_header"))
         self.btn_mute.configure(text=i18n.t("btn_unmute") if self.remote_muted else i18n.t("btn_mute"))
         if not self.is_streaming:
-            self.set_status(i18n.t("status_ready"), "#40D6FF")
+            self.set_status(i18n.t("status_ready"), "#60CDFF")
         if not self.discovered:
             self._render_devices([])
         if not self.loopback_devices:
             self.cmb_audio.configure(values=[i18n.t("no_wasapi")])
             self.cmb_audio.set(i18n.t("no_wasapi"))
 
-    def set_status(self, text, color="#40D6FF"):
+    def set_status(self, text, color="#60CDFF"):
         self._ui_call(lambda: self.lbl_status.configure(text=f"●  {text}", text_color=color))
 
     def start_discovery(self):
@@ -610,7 +611,7 @@ class ListenerSenderWindowsApp(ctk.CTk):
         if not devices:
             ctk.CTkLabel(
                 self.devices_frame, text=i18n.t("no_dev"),
-                text_color="#64748B", font=ctk.CTkFont(size=12)
+                text_color="#8A8A8A", font=ctk.CTkFont(size=12)
             ).pack(anchor="w")
             return
 
@@ -618,8 +619,8 @@ class ListenerSenderWindowsApp(ctk.CTk):
             btn = ctk.CTkButton(
                 self.devices_frame,
                 text=f"  {name}   ({ip}:{port})",
-                anchor="w", height=36, corner_radius=12,
-                fg_color="#1A2438", hover_color="#253452", text_color="#F8FAFC",
+                anchor="w", height=36, corner_radius=6,
+                fg_color="#323232", hover_color="#3E3E3E", text_color="#FFFFFF",
                 font=ctk.CTkFont(size=12, weight="bold"),
                 command=lambda i=ip, p=port: self.select_device(i, p)
             )
@@ -665,7 +666,7 @@ class ListenerSenderWindowsApp(ctk.CTk):
         self.ent_port.configure(state="disabled")
         self.cmb_audio.configure(state="disabled")
         self.sw_comp.configure(state="disabled")
-        self.btn_toggle.configure(text=i18n.t("btn_stop"), fg_color="#EF4444", hover_color="#DC2626", text_color="#FFFFFF")
+        self.btn_toggle.configure(text=i18n.t("btn_stop"), fg_color="#C42B1C", hover_color="#A62417", text_color="#FFFFFF")
 
         compressed = bool(self.sw_comp.get())
         self.workers = [
@@ -723,8 +724,8 @@ class ListenerSenderWindowsApp(ctk.CTk):
             self.ent_port.configure(state="normal")
             self.cmb_audio.configure(state="normal")
             self.sw_comp.configure(state="normal")
-            self.btn_toggle.configure(text=i18n.t("btn_start"), fg_color="#40D6FF", hover_color="#22B8E6", text_color="#05080F")
-            self.set_status(i18n.t("status_ready"), "#40D6FF")
+            self.btn_toggle.configure(text=i18n.t("btn_start"), fg_color="#60CDFF", hover_color="#4CC2FF", text_color="#000000")
+            self.set_status(i18n.t("status_ready"), "#60CDFF")
 
     def sync_remote_status(self, ip: str):
         def _fetch():
@@ -746,7 +747,7 @@ class ListenerSenderWindowsApp(ctk.CTk):
             self.remote_muted = bool(data["muted"])
             self.btn_mute.configure(
                 text=i18n.t("btn_unmute") if self.remote_muted else i18n.t("btn_mute"),
-                fg_color="#EF4444" if self.remote_muted else "#1E293B"
+                fg_color="#C42B1C" if self.remote_muted else "#363636"
             )
         if "preset" in data and data["preset"] in EQ_PRESETS:
             self.seg_eq.set(data["preset"])
@@ -780,7 +781,7 @@ class ListenerSenderWindowsApp(ctk.CTk):
         self.remote_muted = not self.remote_muted
         self.btn_mute.configure(
             text=i18n.t("btn_unmute") if self.remote_muted else i18n.t("btn_mute"),
-            fg_color="#EF4444" if self.remote_muted else "#1E293B"
+            fg_color="#C42B1C" if self.remote_muted else "#363636"
         )
         self.send_remote(f"muted={1 if self.remote_muted else 0}")
 
